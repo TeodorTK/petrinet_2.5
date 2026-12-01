@@ -1,0 +1,7 @@
+# Licenta Petri Net Toolbox interzice redistribuirea lui.
+# Se urca pe GitHub doar fisierele proprii; restul toolbox-ului ramane local.
+*
+!.gitignore
+!README.md
+!PNTui.m
+!pntool.m
