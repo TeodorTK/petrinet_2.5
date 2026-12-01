@@ -1,88 +1,88 @@
 # Petri Net Toolbox – PNTui (redesign)
 
-O interfață nouă, mai prietenoasă, pentru **Petri Net Toolbox for MATLAB** (v2.4), dezvoltat de
-Departamentul de Automatică și Informatică Industrială, Universitatea Tehnică „Gheorghe Asachi” din Iași
+A friendlier user interface for the **Petri Net Toolbox for MATLAB** (v2.4), developed by the
+Department of Automatic Control and Industrial Informatics, "Gheorghe Asachi" Technical University of Iași
 ([pntool.ac.tuiasi.ro](https://www.pntool.ac.tuiasi.ro/)).
 
-> *A friendlier, Romanian-language UI layer for the Petri Net Toolbox for MATLAB: light theme, new icons,
-> Undo/Redo, rotate/delete, keyboard shortcuts and clearer arc drawing. The toolbox logic is untouched.*
+PNTui adds a light theme, new icons, Undo/Redo, rotate and delete actions, keyboard shortcuts and clearer
+arc drawing. The interface labels and menus are in Romanian. The toolbox logic is untouched.
 
 > [!IMPORTANT]
-> Acest depozit **nu conține toolbox-ul original**. Licența Petri Net Toolbox interzice redistribuirea lui,
-> așa că aici se află doar fișierele scrise de mine. Toolbox-ul îl descarci de pe
-> [site-ul oficial](https://www.pntool.ac.tuiasi.ro/), apoi adaugi peste el fișierele de aici.
+> This repository **does not include the original toolbox**. The Petri Net Toolbox license does not allow
+> redistribution, so only my own files are published here. Download the toolbox from the
+> [official website](https://www.pntool.ac.tuiasi.ro/), then add these files on top of it.
 
-## Ce aduce
+## What's new
 
-Logica toolbox-ului (simulare, analiză, salvare XML) **nu este modificată**: fișierele `.p` originale
-rămân la fel. PNTui este un strat peste fereastra existentă.
+The toolbox logic (simulation, analysis, XML saving) is **not modified**: the original `.p` files stay
+the same. PNTui is a layer on top of the existing window.
 
-| Înainte | Acum |
+| Before | Now |
 |---|---|
-| Temă gri, butoane fără etichete | Temă deschisă (`#F6F8FB`), accent albastru, iconițe noi, meniuri în română |
-| Tranzițiile noi sunt verticale | Tranzițiile noi sunt orizontale; **Rotește** (`R`) le schimbă orientarea |
-| Fără Undo | **Undo / Redo** pentru orice modificare în modul Desenare |
-| Ștergere indirectă | **Șterge** (buton sau `Del`) pe poziția, tranziția sau arcul selectat |
-| Arcul nu arată de unde pleacă | Nodul de start e încercuit, o linie punctată urmărește mouse-ul, `Esc` anulează |
-| Arcele invalide sunt ignorate în tăcere | Un arc poziție–poziție primește un mesaj explicit |
-| Jetoane doar prin dialog | `+` / `-` pe poziția selectată |
-| Explore fără indicii vizuale | Tranzițiile validate au contur verde, marcajul curent apare în bara de indicii |
-| Modele salvate în folderul MATLAB | Modele salvate în `Documents/PetriNets` (cu demo-urile copiate la prima pornire) |
+| Gray theme, unlabeled buttons | Light theme (`#F6F8FB`), blue accent, new icons, menus in Romanian |
+| New transitions are vertical | New transitions are horizontal; **Rotate** (`R`) changes their orientation |
+| No Undo | **Undo / Redo** for every change in Draw mode |
+| Indirect deletion | **Delete** (button or `Del`) on the selected place, transition or arc |
+| No indication of where an arc starts | The start node is circled, a dashed line follows the mouse, `Esc` cancels |
+| Invalid arcs are silently ignored | A place-to-place arc shows an explicit message |
+| Tokens added only through a dialog | `+` / `-` on the selected place |
+| No visual hints in Explore mode | Enabled transitions get a green outline, the current marking is shown in the hint bar |
+| Models saved in the MATLAB folder | Models saved in `Documents/PetriNets` (demo models are copied there on first start) |
 
-### Scurtături (modul Desenare)
+### Keyboard shortcuts (Draw mode)
 
-| Tastă | Acțiune | Tastă | Acțiune |
+| Key | Action | Key | Action |
 |---|---|---|---|
-| `V` | selectare | `R` | rotește tranziția |
-| `P` | poziție | `Del` | șterge |
-| `T` | tranziție | `+` / `-` | adaugă / scoate jeton |
-| `A` | arc | `Esc` | anulează arcul |
-| `E` | editare | `Ctrl/Cmd+Z` | undo |
-| `J` | jeton | `Ctrl+Y` sau `Ctrl/Cmd+Shift+Z` | redo |
+| `V` | select | `R` | rotate transition |
+| `P` | place | `Del` | delete |
+| `T` | transition | `+` / `-` | add / remove token |
+| `A` | arc | `Esc` | cancel arc |
+| `E` | edit | `Ctrl/Cmd+Z` | undo |
+| `J` | token | `Ctrl+Y` or `Ctrl/Cmd+Shift+Z` | redo |
 
-## Fișiere
+## Files
 
-| Fișier | Rol |
+| File | Role |
 |---|---|
-| `PNTui.m` | interfața nouă (tema, iconițe, Undo/Redo, scurtături, traduceri) |
-| `pntool.m` | lansator nou: pregătește PNTui, pornește toolbox-ul original, aplică interfața |
+| `PNTui.m` | the new interface (theme, icons, Undo/Redo, shortcuts, translations) |
+| `pntool.m` | new launcher: prepares PNTui, starts the original toolbox, applies the interface |
 
-## Instalare
+## Installation
 
-Cerințe: MATLAB (testat pe R2026a, macOS) și Petri Net Toolbox 2.4 instalat.
+Requirements: MATLAB (tested on R2026a, macOS) and Petri Net Toolbox 2.4 installed.
 
-1. Descarcă și instalează Petri Net Toolbox de pe [pntool.ac.tuiasi.ro](https://www.pntool.ac.tuiasi.ro/).
-2. Fă o copie de rezervă a folderului `petrinet2.4`.
-3. În folderul `petrinet2.4`, redenumește `pntool.p` în `pntool_core.p`.
-4. Copiază `PNTui.m` și `pntool.m` din acest depozit în `petrinet2.4`.
-5. *(opțional)* În `PNTconfig.txt`, schimbă linia `Background` pentru fundalul deschis:
+1. Download and install the Petri Net Toolbox from [pntool.ac.tuiasi.ro](https://www.pntool.ac.tuiasi.ro/).
+2. Back up the `petrinet2.4` folder.
+3. In the `petrinet2.4` folder, rename `pntool.p` to `pntool_core.p`.
+4. Copy `PNTui.m` and `pntool.m` from this repository into `petrinet2.4`.
+5. *(optional)* In `PNTconfig.txt`, change the `Background` line to get the light background:
    ```text
    Background=[0.965 0.973 0.984];
    ```
-6. În MATLAB rulează:
+6. In MATLAB, run:
    ```matlab
    rehash toolboxcache
    pntool
    ```
 
-Interfața clasică rămâne disponibilă oricând cu `pntool_core`.
+The classic interface is still available at any time with `pntool_core`.
 
-### Dezinstalare
+### Uninstall
 
-Șterge `pntool.m` și `PNTui.m`, apoi redenumește `pntool_core.p` înapoi în `pntool.p`.
+Delete `pntool.m` and `PNTui.m`, then rename `pntool_core.p` back to `pntool.p`.
 
-## Limite cunoscute
+## Known limitations
 
-- Dialogurile interne ale toolbox-ului (Edit Place, Edit Transition etc.) rămân în engleză.
-- Undo/Redo funcționează doar în modul Desenare și poate reseta zoom-ul.
-- Rotirea reîncarcă modelul din instantaneu (circa 0,4 s), pentru că toolbox-ul nu redesenează arcele la rotire.
-- Testat doar pe macOS. Codul folosește funcții MATLAB comune, dar nu a fost rulat încă pe Windows sau Linux.
+- The toolbox's internal dialogs (Edit Place, Edit Transition, etc.) remain in English.
+- Undo/Redo works only in Draw mode and may reset the zoom.
+- Rotating reloads the model from a snapshot (about 0.4 s), because the toolbox does not redraw arcs on rotation.
+- Tested only on macOS. The code uses common MATLAB functions, but it has not been run on Windows or Linux yet.
 
-## Credite și licență
+## Credits and license
 
-**Petri Net Toolbox for MATLAB** © 2001–2016 PNTool Team, Universitatea Tehnică „Gheorghe Asachi” din Iași.
-Toate drepturile asupra toolbox-ului aparțin autorilor lui. Proiectul de față este un redesign neoficial,
-realizat în scop educațional, și nu este afiliat cu autorii toolbox-ului.
+**Petri Net Toolbox for MATLAB** © 2001–2016 PNTool Team, "Gheorghe Asachi" Technical University of Iași.
+All rights to the toolbox belong to its authors. This project is an unofficial redesign, made for
+educational purposes, and is not affiliated with the toolbox authors.
 
-Fișierele din acest depozit (`PNTui.m`, `pntool.m`) sunt scrise de mine și pot fi folosite doar împreună cu
-o copie a toolbox-ului obținută legal.
+The files in this repository (`PNTui.m`, `pntool.m`) are written by me and may only be used together with
+a legally obtained copy of the toolbox.
